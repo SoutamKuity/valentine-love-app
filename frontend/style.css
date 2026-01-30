@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+/* 🌸 Background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* 💕 Floating hearts */
+body::before,
+body::after {
+  content: "💖";
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.4;
+  animation: float 10s infinite ease-in-out;
+}
+body::after {
+  content: "💕";
+  right: 20%;
+  animation-delay: 5s;
+}
+
+@keyframes float {
+  0% { top: 110%; opacity: 0; }
+  30% { opacity: 0.6; }
+  100% { top: -10%; opacity: 0; }
+}
+
+/* 🧊 Glass card */
+.container {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 35px 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* 💌 Headings */
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/* ✍️ Inputs */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 25px;
+  border: none;
+  margin: 10px 0;
+  font-size: 14px;
+  outline: none;
+}
+
+/* ❤️ Buttons */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ff1e56, #ff477e);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 💓 Heart animation */
+.heart {
+  font-size: 60px;
+  animation: beat 1s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* 📱 QR alignment */
+#qrcode {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 🥰 Result text */
+.result-text {
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.cute-msg {
+  font-size: 16px;
+  margin-top: 15px;
+  opacity: 0.95;
+}

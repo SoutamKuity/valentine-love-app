@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Compatibility Score</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>❤️ Love Result</h1>
+  <h2 id="score" style="color: #ff4081; font-size: 3em;">Loading...</h2>
+  <p id="message" style="margin-top: 20px; font-size: 1.2em;"></p>
+  <button onclick="location.href='index.html'" style="margin-top: 30px;">Try Again</button>
+</div>
+
+<script>
+const API_URL = window.location.origin;
+const id = new URLSearchParams(location.search).get("id");
+
+if (!id) {
+  alert("Invalid session. Please scan the QR code again.");
+  location.href = "index.html";
+}
+
+fetch(`${API_URL}/result/${id}`)
+  .then(res => {
+    if (!res.ok) throw new Error('API error');
+    return res.json();
+  })
+  .then(data => {
+    const score = data.score;
+    document.getElementById("score").innerText = score + "%";
+    
+    if (score >= 80) {
+      document.getElementById("message").innerText = "🎉 Perfect Match! You two are meant to be!";
+    } else if (score >= 60) {
+      document.getElementById("message").innerText = "💕 Great Connection! You know each other well!";
+    } else if (score >= 40) {
+      document.getElementById("message").innerText = "💗 Good Potential! Time to learn more about each other!";
+    } else {
+      document.getElementById("message").innerText = "😄 Interesting! You're on a journey of discovery!";
+    }
+  })
+  .catch(err => {
+    console.error('Error:', err);
+    document.getElementById("score").innerText = "Error";
+    document.getElementById("message").innerText = "Could not load result.";
+  });
+</script>
+
+</body>
+</html>
+

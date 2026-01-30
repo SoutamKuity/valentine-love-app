@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Role</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Who are you? 💕</h2>
+  <button onclick="go('girl')">I am the Girl 👩</button>
+  <button onclick="go('boy')">I am the Boy 👦</button>
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+if (!id) {
+  alert("Invalid session ID. Please scan the QR code again.");
+  location.href = "index.html";
+}
+
+function go(role) {
+  location.href = `first.html?id=${id}&role=${role}`;
+}
+</script>
+</body>
+</html>

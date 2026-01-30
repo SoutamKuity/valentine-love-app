@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess Your Partner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Guess your partner's answers 🤔</h2>
+  <form id="form">
+    <input name="color" placeholder="Partner's Favorite Color" required>
+    <input name="food" placeholder="Partner's Favorite Food" required>
+    <input name="date" placeholder="Partner's Dream Date" required>
+    <button type="submit">Submit & See Result</button>
+  </form>
+  <p id="status" style="margin-top: 20px; color: #666;"></p>
+</div>
+
+<script>
+const API_URL = window.location.origin;
+const id = new URLSearchParams(location.search).get("id");
+
+if (!id) {
+  alert("Invalid session. Please scan the QR code again.");
+  location.href = "index.html";
+}
+
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  const answers = Object.fromEntries(new FormData(e.target));
+
+  document.getElementById("status").innerText = "Submitting...";
+
+  try {
+    const res = await fetch(`${API_URL}/second/${id}`, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ answers })
+    });
+    
+    if (!res.ok) throw new Error('API error');
+    
+    location.href = `result.html?id=${id}`;
+  } catch (err) {
+    console.error('Error:', err);
+    document.getElementById("status").innerText = "❌ Error submitting answers.";
+  }
+};
+</script>
+
+</body>
+</html>
