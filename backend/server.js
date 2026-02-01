@@ -10,6 +10,33 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Helper function to normalize answers for comparison
+function normalizeAnswer(answer) {
+  // Convert to lowercase for case-insensitive comparison
+  let normalized = String(answer).toLowerCase().trim();
+  
+  // Convert number words to digits
+  const numberWords = {
+    "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+    "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+    "ten": "10", "eleven": "11", "twelve": "12", "thirteen": "13",
+    "fourteen": "14", "fifteen": "15", "sixteen": "16", "seventeen": "17",
+    "eighteen": "18", "nineteen": "19", "twenty": "20"
+  };
+  
+  // Check if the answer is a number word and convert it
+  if (numberWords[normalized]) {
+    normalized = numberWords[normalized];
+  }
+  
+  return normalized;
+}
+
+// Helper function to compare two answers with normalization
+function answersMatch(answer1, answer2) {
+  return normalizeAnswer(answer1) === normalizeAnswer(answer2);
+}
+
 // Serve frontend static files
 app.use(express.static(path.join(__dirname, "../frontend")));
 
@@ -45,7 +72,7 @@ app.post("/second/:id", async (req, res) => {
   const total = Object.keys(session.firstAnswers).length * 10;
 
   for (let key in session.firstAnswers) {
-    if (session.firstAnswers[key] === req.body.answers[key]) {
+    if (answersMatch(session.firstAnswers[key], req.body.answers[key])) {
       score += 10;
     }
   }
